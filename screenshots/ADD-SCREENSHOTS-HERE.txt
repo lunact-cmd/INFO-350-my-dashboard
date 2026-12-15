@@ -1,6 +1,0 @@
-Save these two images in this folder (the README already links to them):
-
-live-app.png       your live app in the browser, with the Render URL visible
-render-deploy.png  the Render page showing the finished deploy
-
-Then delete this file.
