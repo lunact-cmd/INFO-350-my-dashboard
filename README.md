@@ -51,5 +51,5 @@ a minute to load if nobody has visited in a while.
 SCREENSHOTS
 
 The screenshots are in the screenshots folder:
-- live-app.png 
-- render-deploy.png 
+- live-app.png : application in the browser 
+- render-deploy.png : terminal or platform interface
