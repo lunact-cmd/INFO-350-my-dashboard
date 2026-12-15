@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+ 
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Personal Dashboard</title>
+  <link rel="stylesheet" href="Design.css">
+</head>
+ 
+<body>
+ 
+  <main class="dashboard">
+ 
+    <h1>✦ My Personal Dashboard ✦</h1>
+    <p id="greeting">Add your profile and keep track of your tasks below ♡</p>
+ 
+    <div class="layout">
+ 
+      <!-- ===== LEFT COLUMN: forms (where you type) ===== -->
+      <div class="input-column">
+ 
+        <!-- Profile form (Part 1: closures + validation) -->
+        <section>
+          <h2>Add Your Profile</h2>
+ 
+          <!-- novalidate lets our own friendly messages show instead of the browser's pop-ups -->
+          <form id="user-form" novalidate>
+ 
+            <label for="name">Name:</label>
+            <input
+              id="name"
+              type="text"
+              placeholder="Enter your name"
+              aria-describedby="name-error"
+              required
+            >
+            <p class="error" id="name-error" role="alert"></p>
+ 
+            <label for="email">Email:</label>
+            <input
+              id="email"
+              type="email"
+              placeholder="Enter your email"
+              aria-describedby="email-error"
+              required
+            >
+            <p class="error" id="email-error" role="alert"></p>
+ 
+            <label for="favorite-color">Favorite Color:</label>
+            <input
+              id="favorite-color"
+              type="color"
+              value="#D0F0C0"
+            >
+ 
+            <button type="submit">Save Profile ♡</button>
+            <p class="status" id="profile-status" aria-live="polite"></p>
+ 
+          </form>
+        </section>
+ 
+        <!-- Task form (Part 2: arrays of objects) -->
+        <section>
+          <h2>Add a Task</h2>
+ 
+          <form id="task-form" novalidate>
+            <label for="task-text">New Task:</label>
+            <input
+              id="task-text"
+              type="text"
+              placeholder="e.g. Finish JavaScript project"
+              aria-describedby="task-error"
+              maxlength="80"
+            >
+            <p class="error" id="task-error" role="alert"></p>
+ 
+            <div class="row">
+              <div>
+                <label for="task-category">Category:</label>
+                <select id="task-category">
+                  <option>School</option>
+                  <option>Work</option>
+                  <option>Personal</option>
+                </select>
+              </div>
+              <div>
+                <label for="task-priority">Priority:</label>
+                <select id="task-priority">
+                  <option>High</option>
+                  <option selected>Medium</option>
+                  <option>Low</option>
+                </select>
+              </div>
+            </div>
+ 
+            <button type="submit">Add Task ♡</button>
+          </form>
+        </section>
+ 
+      </div>
+ 
+      <!-- ===== RIGHT COLUMN: what gets displayed ===== -->
+      <div class="display-column">
+ 
+        <!-- Profile card -->
+        <section id="profile-card" aria-live="polite">
+          <h2 id="display-name">Your Name Here</h2>
+          <p id="display-email">you@example.com</p>
+          <p>
+            Favorite Color:
+            <span id="color-swatch" class="swatch" aria-hidden="true"></span>
+            <span id="display-color">Not selected</span>
+          </p>
+          <button type="button" id="edit-profile" class="secondary">Edit Profile</button>
+        </section>
+ 
+        <!-- Task list with filter + sort controls -->
+        <section id="tasks-section">
+          <h2>My Tasks</h2>
+          <p id="task-stats" class="stats" aria-live="polite"></p>
+ 
+          <div class="controls">
+            <div>
+              <label for="filter-status">Show:</label>
+              <select id="filter-status">
+                <option value="all">All</option>
+                <option value="active">Not done</option>
+                <option value="done">Done</option>
+              </select>
+            </div>
+            <div>
+              <label for="filter-category">Category:</label>
+              <select id="filter-category">
+                <option value="all">All</option>
+                <option>School</option>
+                <option>Work</option>
+                <option>Personal</option>
+              </select>
+            </div>
+            <div>
+              <label for="sort-by">Sort by:</label>
+              <select id="sort-by">
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="alpha">A → Z</option>
+                <option value="priority">Priority</option>
+              </select>
+            </div>
+          </div>
+ 
+          <ul id="task-list" class="task-list"></ul>
+ 
+          <button type="button" id="clear-done" class="secondary">Clear Completed Tasks</button>
+        </section>
+ 
+        <!-- Featured user (Practice 8: fetched from an API) -->
+        <section id="featured-user-section">
+          <h2>Featured User</h2>
+          <div id="user-display">
+            <!-- The fetched user data will appear here -->
+          </div>
+        </section>
+ 
+      </div>
+ 
+    </div>
+ 
+    <!-- Fetched data (Project 3: users and posts from an API) -->
+    <section id="fetched-data-section">
+      <h2>Fetched Data</h2>
+      <p class="hint">Load users or posts from the API. Click the star to save a favorite ♡</p>
+      <p id="favorite-count" class="stats" aria-live="polite"></p>
+
+      <div class="controls">
+        <div><button type="button" id="load-users" title="Load all users">View All Users</button></div>
+        <div><button type="button" id="load-posts" title="Load all posts">View All Posts</button></div>
+        <div><button type="button" id="reload-data" class="secondary" title="Fetch the list again">Reload</button></div>
+        <div><button type="button" id="clear-data" class="secondary" title="Remove the data from the page">Clear</button></div>
+      </div>
+
+      <p class="status" id="data-status" aria-live="polite"></p>
+      <div id="data-results" class="data-grid"></div>
+    </section>
+
+  </main>
+ 
+  <script src="dashboard.js"></script>
+ 
+</body>
+</html>
